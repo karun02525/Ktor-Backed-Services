@@ -1,0 +1,56 @@
+### Health Check
+GET http://localhost:8080/health
+Accept: application/json
+
+###
+
+### Publish Temperature
+POST http://localhost:8080/mqtt/publish
+Content-Type: application/json
+
+{
+  "topic": "sensors/temperature",
+  "message": "25.3",
+  "qos": 1
+}
+
+###
+
+### Publish Humidity
+POST http://localhost:8080/mqtt/publish
+Content-Type: application/json
+
+{
+  "topic": "sensors/humidity",
+  "message": "60.5",
+  "qos": 1
+}
+
+###
+
+### Publish Command
+POST http://localhost:8080/mqtt/publish
+Content-Type: application/json
+
+{
+  "topic": "commands/led",
+  "message": "ON",
+  "qos": 1
+}
+
+###
+
+### Subscribe to new topic
+POST http://localhost:8080/mqtt/subscribe/chat/room1
+
+###
+
+### Publish to chat room
+POST http://localhost:8080/mqtt/publish
+Content-Type: application/json
+
+{
+  "topic": "chat/room1",
+  "message": "Hello MQTT World!",
+  "qos": 1
+}
